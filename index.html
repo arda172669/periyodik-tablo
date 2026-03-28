@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Periyodik Tablo | Elementlerin Dünyası</title>
+    <meta name="description" content="Tüm 118 elementi içeren interaktif periyodik tablo. Element özellikleri, keşif tarihleri ve detaylı bilgiler.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="hero-icon">⚛️</span>
+                Periyodik Tablo
+            </h1>
+            <p class="hero-subtitle">Evrenin yapı taşlarını keşfedin — 118 element, sonsuz olasılık</p>
+        </div>
+    </header>
+
+    <!-- Legend -->
+    <section class="legend-section">
+        <div class="legend-container">
+            <div class="legend-item" data-category="alkali-metal">
+                <span class="legend-color"></span>Alkali Metaller
+            </div>
+            <div class="legend-item" data-category="alkaline-earth">
+                <span class="legend-color"></span>Toprak Alkali Metaller
+            </div>
+            <div class="legend-item" data-category="transition-metal">
+                <span class="legend-color"></span>Geçiş Metalleri
+            </div>
+            <div class="legend-item" data-category="post-transition">
+                <span class="legend-color"></span>Metaliler
+            </div>
+            <div class="legend-item" data-category="metalloid">
+                <span class="legend-color"></span>Yarı Metaller
+            </div>
+            <div class="legend-item" data-category="nonmetal">
+                <span class="legend-color"></span>Ametaller
+            </div>
+            <div class="legend-item" data-category="halogen">
+                <span class="legend-color"></span>Halojenler
+            </div>
+            <div class="legend-item" data-category="noble-gas">
+                <span class="legend-color"></span>Soy Gazlar
+            </div>
+            <div class="legend-item" data-category="lanthanide">
+                <span class="legend-color"></span>Lantanitler
+            </div>
+            <div class="legend-item" data-category="actinide">
+                <span class="legend-color"></span>Aktinitler
+            </div>
+        </div>
+    </section>
+
+    <!-- Periodic Table -->
+    <section class="table-section">
+        <div class="table-wrapper">
+            <div id="periodic-table" class="periodic-table"></div>
+        </div>
+    </section>
+
+    <!-- Element Info Section -->
+    <section class="info-section" id="info-section">
+        <div class="info-placeholder" id="info-placeholder">
+            <div class="info-placeholder-icon">🔬</div>
+            <p>Detaylı bilgi görmek için bir elemente tıklayın</p>
+        </div>
+        <div class="info-card hidden" id="info-card">
+            <div class="info-card-header" id="info-card-header">
+                <div class="info-card-symbol-wrap">
+                    <span class="info-card-number" id="info-number"></span>
+                    <span class="info-card-symbol" id="info-symbol"></span>
+                    <span class="info-card-name" id="info-name"></span>
+                </div>
+                <button class="info-close-btn" id="info-close-btn">✕</button>
+            </div>
+            <div class="info-card-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Atom Kütlesi</span>
+                        <span class="info-value" id="info-mass"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Kategori</span>
+                        <span class="info-value" id="info-category"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Elektron Dizilimi</span>
+                        <span class="info-value" id="info-electron"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Yoğunluk</span>
+                        <span class="info-value" id="info-density"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Erime Noktası</span>
+                        <span class="info-value" id="info-melting"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Kaynama Noktası</span>
+                        <span class="info-value" id="info-boiling"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Keşif Yılı</span>
+                        <span class="info-value" id="info-discovered"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Periyot / Grup</span>
+                        <span class="info-value" id="info-period-group"></span>
+                    </div>
+                </div>
+                <div class="info-description">
+                    <h3>Hakkında</h3>
+                    <p id="info-description-text"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Periyodik Tablo — Kimya Projesi</p>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header" id="modal-header">
+                <div class="modal-symbol-wrap">
+                    <span class="modal-number" id="modal-number"></span>
+                    <span class="modal-symbol" id="modal-symbol"></span>
+                    <span class="modal-name" id="modal-name"></span>
+                </div>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid">
+                    <div class="modal-item">
+                        <span class="modal-label">Atom Kütlesi</span>
+                        <span class="modal-value" id="modal-mass"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Kategori</span>
+                        <span class="modal-value" id="modal-category"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Elektron Dizilimi</span>
+                        <span class="modal-value" id="modal-electron"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Yoğunluk</span>
+                        <span class="modal-value" id="modal-density"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Erime Noktası</span>
+                        <span class="modal-value" id="modal-melting"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Kaynama Noktası</span>
+                        <span class="modal-value" id="modal-boiling"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Keşif Yılı</span>
+                        <span class="modal-value" id="modal-discovered"></span>
+                    </div>
+                    <div class="modal-item">
+                        <span class="modal-label">Periyot / Grup</span>
+                        <span class="modal-value" id="modal-period-group"></span>
+                    </div>
+                </div>
+                <div class="modal-description">
+                    <h3>Hakkında</h3>
+                    <p id="modal-description-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="elements.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
